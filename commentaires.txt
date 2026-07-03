@@ -2,3 +2,5 @@
 2. Dans inventaire.py il n'y a pas d'import du module CSV (import csv).
 3. Dans sortie_stock(), puisqu'on n'a pas vérifié avant qu'un article existe, le programme va retourner une erreur ou un nombre négatif.
 4. Il manque le fichier CSV.
+
+J'ai créé un fichier csv lisible qui stocke les article disponibles. 

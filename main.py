@@ -3,6 +3,15 @@
 
 from inventaire import Inventaire, Article
 from export import exportCSV, ArticlesEnAlerte, export_alertes
+import os
+
+
+file_path = 'articles.csv'
+if os.path.exists(file_path):
+   print("The file exists.")
+else:
+   print("The file does not exist.")
+
 
 # Créer un inventaire
 inv = Inventaire()

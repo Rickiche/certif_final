@@ -3,11 +3,15 @@
 
 from datetime import datetime
 import csv
+import os
 
 with open('articles.csv', 'r') as file:
     reader = csv.reader(file, delimiter=';')
     for row in reader:
         print(row)
+
+
+    
 
 def parseDateSaisie(s):
     # accepte les deux separateurs rencontres dans les fichiers clients
@@ -17,32 +21,39 @@ def parseDateSaisie(s):
 
 
 def exportCSV(inv, cheminFichier, sep=";"):
-    # Utilisation du module csv pour un meilleur formatage
-    with open(cheminFichier, 'w', newline='', encoding='utf-8') as f:
+    # Créer le dossier parent si nécessaire
+    dossier = os.path.dirname(cheminFichier)
+    if dossier:
+        os.makedirs(dossier, exist_ok=True)
+    
+    # Déterminer si le fichier existe déjà
+    fichier_existe = os.path.exists(cheminFichier)
+    
+    # Ouvrir en mode 'a' (append) si existe, sinon 'w' (write)
+    mode = 'a' if fichier_existe else 'w'
+    
+    with open(cheminFichier, mode, newline='', encoding='utf-8') as f:
         writer = csv.writer(f, delimiter=sep)
         
-        # Écrire l'en-tête
-        writer.writerow(["reference", "nom", "categorie", "pu", "qte", "valeur"])
+        # Écrire l'en-tête uniquement si le fichier est nouveau
+        if not fichier_existe:
+            writer.writerow(["reference", "nom", "categorie", "pu", "qte", "valeur"])
         
-        # Écrire les articles
-        total = 0
+        # Écrire les données des articles
         for r in inv.articles:
             art = inv.articles[r]
             v = art.prix_unitaire * art.quantite
-            total += v
             writer.writerow([
-                str(art.reference), 
-                art.nom, 
-                art.categorie, 
-                str(art.prix_unitaire), 
-                str(art.quantite), 
+                str(art.reference),
+                art.nom,
+                art.categorie,
+                str(art.prix_unitaire),
+                str(art.quantite),
                 str(v)
             ])
-        
-        # Écrire la ligne TOTAL
-        writer.writerow(["TOTAL", "", "", "", "", str(total)])
     
-    return len(inv.articles) + 2  # +2 pour l'en-tête et la ligne TOTAL
+    # Retourne le nombre de lignes écrites (hors en-tête)
+    return len(inv.articles)
 
 
 def ArticlesEnAlerte(inv):
