@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 """Gestion d'inventaire - module principal."""
-
 from datetime import datetime
 
 
